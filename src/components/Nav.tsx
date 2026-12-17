@@ -24,8 +24,8 @@ export function Nav() {
             </div>))}
           <Link href="/pricing" className="px-4 py-6 text-[16px] text-ink/80 hover:text-ink">Pricing</Link>
         </nav>
-        <div className="flex items-center gap-3">
-          <Link href="/login" className="hidden px-3 text-[15px] text-ink/80 hover:text-ink md:block">Log in</Link>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Link href="/login" className="btn-ghost whitespace-nowrap !px-4 !py-2.5 sm:!px-6 sm:!py-3.5">Sign in</Link>
           <Link href="/signup" className="btn-dark whitespace-nowrap !px-4 !py-2.5 sm:!px-6 sm:!py-3.5">Get started</Link>
           <button className="xl:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>
             <svg width="32" height="32" viewBox="0 0 32 32"><path d="M5 11h22M9 16h18M13 21h14" stroke="currentColor" strokeWidth="1.6" /></svg>
@@ -40,7 +40,7 @@ export function Nav() {
               {g.items.map(i => <Link key={i.href} onClick={() => setOpen(false)} href={i.href} className="block py-2 text-[20px]">{i.title}</Link>)}
             </div>))}
           <Link onClick={() => setOpen(false)} href="/pricing" className="block py-2 text-[20px]">Pricing</Link>
-          <Link onClick={() => setOpen(false)} href="/login" className="block py-2 text-[20px]">Log in</Link>
+          <Link onClick={() => setOpen(false)} href="/login" className="block py-2 text-[20px]">Sign in</Link>
         </div>)}
     </header>
   );
