@@ -89,3 +89,11 @@ export const FAQS = [
   ['How do I upgrade or cancel?', 'Choose a plan on the pricing page or the billing page inside the app. Contact support to cancel or change plans.'],
   ['What formats can I import and export?', 'Import CSV, TXT (one item per line) and JSONL. Export your labelled data as CSV or JSONL at any time.'],
 ];
+
+export const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+export const POST_BODY = (title: string) => [
+  `${title} is a question we keep returning to when teams ask why their model plateaus despite more data.`,
+  'The short answer: most gains come from tightening the definition of the task, not from adding volume. Ambiguous guidelines produce inconsistent labels, and inconsistent labels cap what any model can learn.',
+  'A practical workflow: write the rubric first, label a small adjudicated gold set, measure agreement between annotators and the model, then expand only the slices where agreement is low.',
+  'AutoAnnotate supports each step — rubric-conditioned AI labelling, human review with override tracking, and agreement analytics per project — so the loop from guideline to measured quality is short.',
+];

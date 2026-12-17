@@ -80,7 +80,7 @@ export function CTABand() {
 
 export function LeaderCard({ b }: { b: (typeof LEADERBOARDS)[number] }) {
   return (
-    <Link href={`/leaderboard#${b.slug}`} className="card-dark block rounded-xl p-8">
+    <Link href={`/leaderboard/${b.slug}`} className="card-dark block rounded-xl p-8">
       <span className="pill">{b.topic}</span>
       <h3 className="mt-8 text-[26px]">{b.title}</h3>
       <p className="mt-3 min-h-[72px] text-[15px] leading-relaxed text-white/60">{b.desc}</p>

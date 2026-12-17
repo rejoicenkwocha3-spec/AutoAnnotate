@@ -72,6 +72,7 @@ export function Workbench({ project, initialItems, userId }: { project: Project;
   const counts = { pending: items.filter(i => i.status === 'pending').length, annotated: items.filter(i => i.status === 'annotated').length, reviewed: items.filter(i => i.status === 'reviewed').length };
   const reviewed = items.filter(i => i.status === 'reviewed' && i.ai_label);
   const agree = reviewed.length ? reviewed.filter(i => i.human_label === i.ai_label).length / reviewed.length : null;
+  const perLabel = project.labels.map(l => { const ai = reviewed.filter(i => i.ai_label === l); return { l, n: ai.length, ok: ai.filter(i => i.human_label === l).length }; }).filter(x => x.n);
   const shown = items.filter(i => filter === 'all' || i.status === filter);
   const final = (i: Item) => i.human_label ?? i.ai_label ?? '';
   const exportCSV = () => download(`${project.name}.csv`, 'text,label,source,ai_label,ai_confidence,ai_rationale\n' + items.map(i => [i.content, final(i), i.human_label ? 'human' : i.ai_label ? 'ai' : '', i.ai_label, i.ai_confidence, i.ai_rationale].map(csvCell).join(',')).join('\n'), 'text/csv');
@@ -87,6 +88,7 @@ export function Workbench({ project, initialItems, userId }: { project: Project;
       <div className="rounded-2xl bg-white p-6 ring-1 ring-ink/10"><h2 className="text-[20px]">Annotate with AI</h2><p className="mt-1 text-sm text-ink/55">Labels are generated against your rubric using Gemini structured output. 1 credit per item.</p>
         <button className="btn-dark mt-5" disabled={!!busy || !counts.pending} onClick={runAI}>{busy === 'ai' ? 'Annotating…' : `Annotate ${Math.min(counts.pending, 100)} pending item${counts.pending === 1 ? '' : 's'}`}</button>
         <div className="mt-5 flex gap-2"><button className="btn-ghost !py-2 text-sm" onClick={exportCSV} disabled={!items.length}>Export CSV</button><button className="btn-ghost !py-2 text-sm" onClick={exportJSONL} disabled={!items.length}>Export JSONL</button></div></div></div>
+    {perLabel.length > 0 && <div className="rounded-2xl bg-white p-6 ring-1 ring-ink/10"><h2 className="text-[20px]">Precision by AI label <span className="text-sm text-ink/45">(reviewed items only)</span></h2><div className="mt-4 space-y-3">{perLabel.map(x => <div key={x.l} className="flex items-center gap-3 text-sm"><span className="w-40 truncate">{x.l}</span><div className="h-2 flex-1 rounded bg-paper2"><div className="h-2 rounded bg-indigo" style={{ width: `${(x.ok / x.n) * 100}%` }} /></div><span className="w-24 text-right font-mono text-ink/55">{x.ok}/{x.n} ({Math.round(x.ok / x.n * 100)}%)</span></div>)}</div></div>}
     {err && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{err}</p>}{info && <p className="text-sm text-indigo">{info}</p>}
     <div className="rounded-2xl bg-white ring-1 ring-ink/10">
       <div className="flex gap-2 border-b border-ink/10 p-4 text-sm">{(['all', 'pending', 'annotated', 'reviewed'] as const).map(f => <button key={f} onClick={() => setFilter(f)} className={`rounded-full px-3 py-1 capitalize ${filter === f ? 'bg-ink text-white' : 'bg-paper2'}`}>{f}</button>)}</div>
