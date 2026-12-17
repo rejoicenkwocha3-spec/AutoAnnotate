@@ -1,0 +1,6 @@
+import { CTABand, Numbered, PageHero } from '@/components/ui';
+export const metadata = { title: 'Public sector' };
+export default function Page() {
+  return (<><PageHero eyebrow="AutoAnnotate for public sector" title="Mission-ready AI you can measure, trust and operationalise" text="We build the data, evaluations and improvement pipelines that help agencies move AI from experimentation to mission-ready systems — and keep adapting as data, threats and missions change." ctas={[['Contact our public sector team', '/contact?kind=partners']]} />
+    <section className="wrap py-24"><Numbered items={[['Auditable by design', 'Every label carries provenance: who decided what, when and on what evidence.'], ['Evaluated on your mission', 'Mission-specific rubrics and programmatic checks instead of generic leaderboards.'], ['Controlled data handling', 'Isolated workspaces, row-level security and exportable audit trails.'], ['Continuous adaptation', 'Re-run evaluations as data, threats and missions change.'], ['Human in the loop', 'Reviewer adjudication for every high-consequence decision.'], ['Open methodology', 'Documented, reproducible methods your assurance teams can inspect.']]} /></section><CTABand /></>);
+}
