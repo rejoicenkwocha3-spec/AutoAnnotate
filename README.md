@@ -39,5 +39,5 @@ Requires a Hostinger plan with **Node.js Web Apps** (Business / Cloud).
 ## Known limitations
 - Leaderboard figures are illustrative sample data and are labelled as such.
 - Legal pages are templates; have counsel review them.
-- Email-sending (contact notifications) is not wired: submissions are stored in `contact_requests`.
+- Contact notifications email only if `RESEND_API_KEY` + `CONTACT_NOTIFY_EMAIL` are set; submissions are always stored in `contact_requests`.
 - Live AI, Supabase and Stripe flows need your own keys (`GEMINI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_WEBHOOK_SECRET`) and were not exercisable from the build sandbox.
